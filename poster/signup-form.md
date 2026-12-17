@@ -17,7 +17,7 @@ These are the notes it was built from, for making next term's.
 
 ## Questions
 
-Keep the fall form's first two and its last one; replace the times question; add three.
+Keep the fall form's first two and its last one; replace the times question; add four.
 
 1. **Name.** Short answer, required. (Keep.)
 2. **Dartmouth email.** Short answer, required. (Keep.) Turn on response validation: Text,

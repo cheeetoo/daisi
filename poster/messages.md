@@ -1,13 +1,3 @@
-# Messages for the winter reading group
-
-Copy to paste. Edit freely. The links:
-
-- dartmouthaisafety.org/signup goes to the sign-up form
-- dartmouthaisafety.org/qr goes to the GroupMe
-- dartmouthaisafety.org has the curriculum
-
-When to send them, following Pathfinder's advice (post once a round, plus one reminder):
-
 | When                                                       | What                                                                                            |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | First week of classes (January 5 to 8)                     | Pin message 1. Ask friends to forward message 3 (with 4). Email professors (5). Put up posters. |
@@ -19,15 +9,11 @@ When to send them, following Pathfinder's advice (post once a round, plus one re
 
 ## 1. GroupMe, pinned
 
-> Welcome! This winter we're running a six-week reading group on why advanced AI could go badly
-> and what we can do about it. Once a week for 100 minutes over free (good) dinner, starting the week of
-> January 25. We read together in the session, so there's nothing to prepare and no background
-> needed.
+> Welcome! This winter we're running a six-week reading group on why advanced AI could go badly and what we can do about it. Once a week for 100 minutes over free (good) dinner, starting week 4. We read together in the session, so there's nothing to prepare and no background needed.
 >
 > Sign up by Wednesday, January 20: dartmouthaisafety.org/signup
 >
-> The curriculum is at dartmouthaisafety.org. Questions? Message me here, or book a time to chat:
-> https://calendar.app.google/pEXY8EznBbkprutR6
+> The planned readings are at dartmouthaisafety.org. Feel free to message me here if you have any questions!
 >
 > Finn
 
@@ -40,11 +26,12 @@ When to send them, following Pathfinder's advice (post once a round, plus one re
 
 ## 3. For other people to forward
 
-This one is written so anyone can paste it into their own GroupMes, Slack or a listserv.
+This one is written so anyone can paste it into their own GroupMes, Slack or a listserv. In GroupMe
+or Slack, post `poster.png` with it; in listserv emails, send the text alone.
 
 > The Dartmouth AI Safety Initiative is running a six-week reading group this winter on why
 > advanced AI could go badly and what we can do about it. It meets once a week for 100 minutes over
-> free (good) dinner, starting the week of January 25. You read in the session, so there's no
+> free (good) dinner, starting week 4. You read in the session, so there's no
 > homework, and no CS or AI background is needed. Open to anyone at Dartmouth, undergrad or grad.
 >
 > Sign up by Wednesday, January 20: dartmouthaisafety.org/signup
@@ -56,14 +43,19 @@ Short version, for a one-line post:
 
 ## 4. Asking a friend to forward it
 
+Attach `poster.png`.
+
 > Hey! I'm running an AI safety reading group this winter and trying to reach people who'd be
-> into it. Could you send this to any GroupMes or friends where it fits? Here's text you can copy:
+> into it. Could you send this to any GroupMes or friends where it fits? Here's text you can copy,
+> and the poster's attached if you want to post that too:
 >
 > (message 3)
 
 ## 5. Email to a professor
 
 Subject: AI safety reading group for students this winter
+
+Attach `poster.pdf`.
 
 > Dear Professor ___,
 >
@@ -74,7 +66,8 @@ Subject: AI safety reading group for students this winter
 > dartmouthaisafety.org.
 >
 > If you think some of your students, undergrad or grad, would be interested, would you be willing
-> to share the note below with them? Sign-ups close Wednesday, January 20.
+> to share the note below with them? I've also attached a poster, if that's easier to pass along
+> or put on a slide. Sign-ups close Wednesday, January 20.
 >
 > Thank you,
 > Finn
