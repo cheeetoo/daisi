@@ -1,11 +1,11 @@
 ---
-// The weekly curriculum: one line per week with its reading packet; the readings open on a click.
+// The weekly readings: one line per week with its reading packet; the readings open on a click.
 import { site } from '../data/site';
 import { curriculum } from '../data/curriculum';
 ---
 
-<section class="curriculum" id="curriculum">
-  <h2>Curriculum</h2>
+<section class="curriculum" id="readings">
+  <h2 class="with-note">Readings <span class="h-note">Subject to change</span></h2>
   <ol class="weeks">
     {curriculum.map((w) => (
       <li class="week">

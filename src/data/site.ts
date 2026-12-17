@@ -11,7 +11,7 @@ export const site = {
     'DAISI is a Dartmouth student group working to reduce catastrophic risks from advanced AI. We run a six-week reading group, open to undergrads and grad students.',
 
   // Contact. Email links copy the address to the clipboard (see Base.astro).
-  organizer: "Finn Cairns '29",
+  organizer: 'Finn Cairns ’29',
   email: 'finnigan.cairns.29@dartmouth.edu',
   groupMeUrl: 'https://groupme.com/join_group/117505859/LufWp3ve',
   // Google Calendar appointment page, for one-on-one chats.
@@ -28,8 +28,8 @@ export const site = {
     term: 'Winter 2027',
     // Wednesday of week 3. Winter classes start Tuesday, January 5.
     signupsClose: 'Wednesday, January\u00a020',
-    // TODO: check. Week 4, the Monday after sign-ups close, like in the fall.
-    starts: 'the week of January\u00a025',
+    // Week 4 (the week of January 25), the Monday after sign-ups close. Reads "starting ...".
+    starts: 'in week\u00a04',
     // How long each session is.
     length: '100 minutes',
   },
