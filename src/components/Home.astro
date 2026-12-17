@@ -1,20 +1,13 @@
 ---
-// The home page. The cover prop switches the header picture, so the drafts in
-// src/pages/drafts/ can show alternatives. src/pages/index.astro picks the live one.
+// The home page.
 import { site } from '../data/site';
 import Curriculum from './Curriculum.astro';
 import Footer from './Footer.astro';
 
-interface Props {
-  // The picture the header sits on: an 1834 lithograph of the campus, Baker Tower in fog, or none.
-  cover?: '1834' | 'fog' | 'none';
-}
-
-const { cover = '1834' } = Astro.props;
 const { group } = site;
 ---
 
-<header class:list={['cover', `cover-${cover}`]}>
+<header class="cover">
   <div class="cover-inner">
     <h1 class="name">{site.fullName}</h1>
     <p class="tagline">{site.tagline}</p>
@@ -46,5 +39,5 @@ const { group } = site;
 
   <Curriculum />
 
-  <Footer credit={cover === 'fog'} />
+  <Footer />
 </div>

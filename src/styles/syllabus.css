@@ -30,29 +30,23 @@ p, h1, h3 { text-wrap: pretty; }
 
 .page { max-width: 900px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
 
-/* The header: the title on a picture that fades into the page. The pictures are 2400 by 1000,
-   subject on the right, white at the bottom. The lithograph is sized to the header's height, not
-   the window's width, so its fade always ends at the header's bottom edge; the mask makes sure. */
+/* The header: the title on an 1834 lithograph of the campus that fades into the page. The picture
+   is 2400 by 1000, subject on the right, white at the bottom. It's sized to the header's height,
+   not the window's width, so its fade always ends at the header's bottom edge; the mask makes sure. */
 .cover { position: relative; isolation: isolate; }
 .cover::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: no-repeat 100% 0 / auto 100%;
+  background: url('/header-1834.jpg') no-repeat 100% 0 / auto 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
   mask-image: linear-gradient(to bottom, #000 62%, transparent);
 }
-.cover-1834::before { background-image: url('/header-1834.jpg'); }
-.cover-fog::before { background-image: url('/header-fog.jpg'); background-size: cover; background-position: 72% 0; }
-.cover-none::before { display: none; }
 .cover-inner { max-width: 900px; min-height: 560px; margin: 0 auto; padding: 116px 40px 72px calc(40px + var(--gutter)); box-sizing: border-box; }
-.cover-none .cover-inner { min-height: 0; padding-bottom: 84px; }
 .cover .name { font-size: 60px; line-height: 1.04; letter-spacing: -0.008em; max-width: 7.6em; }
 .cover .tagline { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin-top: 22px; max-width: 19em; }
-.cover-none .name { font-size: 50px; max-width: none; }
-.cover-none .tagline { max-width: 25em; }
-/* Under a picture, the first section needs no rule: the picture's fade is the break */
-.cover:not(.cover-none) + .page .join > h2 { border-top: 0; padding-top: 0; }
+/* Under the picture, the first section needs no rule: the picture's fade is the break */
+.cover + .page .join > h2 { border-top: 0; padding-top: 0; }
 
-/* A plain masthead, for the drafts list and the 404 page */
+/* A plain masthead, for the 404 page */
 .masthead { padding: 112px 0 84px var(--gutter); }
 .masthead h1 { font-size: 50px; line-height: 1.08; letter-spacing: -0.005em; }
 .masthead .tagline { font-size: 22px; color: var(--ink-2); margin-top: 16px; max-width: 25em; }
@@ -109,30 +103,14 @@ section > h2 { font-size: 30px; line-height: 1.2; border-top: 1px solid var(--ru
 /* Footer */
 .foot { border-top: 1px solid var(--rule); padding: 20px 0 72px var(--gutter); font-size: 17px; color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; }
 .foot p { max-width: 34em; }
-.foot .sep { display: inline-block; width: 22px; }
-.foot .credit { font-size: 14px; color: var(--muted); margin-top: 18px; }
-.foot .credit a { color: inherit; text-decoration-color: rgba(0, 0, 0, 0.25); }
-
-/* The drafts list */
-.drafts { list-style: none; }
-.drafts li { display: grid; grid-template-columns: var(--gutter) 15em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--rule-light); }
-.drafts a { grid-column: 2; font-size: 22px; }
-.drafts p { font-size: 17px; color: var(--ink-2); padding-top: 3px; }
-
-/* Narrower screens: keep the tower clear of the title */
-@media (max-width: 1100px) {
-  .cover-fog::before { background-position: 86% 0; }
-}
 
 @media (max-width: 760px) {
   :root { --gutter: 0px; }
   body { font-size: 19px; }
   .page { padding: 0 22px; }
   .cover::before { background-size: auto 400px; background-position: 92% 0; -webkit-mask-image: none; mask-image: none; }
-  .cover-fog::before { background-size: auto 400px; background-position: 76% 0; }
   .cover-inner { min-height: 0; padding: 228px 22px 52px; }
-  .cover-none .cover-inner { padding: 56px 22px 48px; }
-  .cover .name, .cover-none .name { font-size: 40px; }
+  .cover .name { font-size: 40px; }
   .cover .tagline { font-size: 19px; margin-top: 14px; }
   .masthead { padding: 56px 0 48px; }
   .masthead h1 { font-size: 38px; }
@@ -147,7 +125,5 @@ section > h2 { font-size: 30px; line-height: 1.2; border-top: 1px solid var(--ru
   .week .label { grid-column: 1 / -1; font-size: 15px; }
   .week .title { font-size: 20px; }
   .week .packet-button { justify-self: start; margin: 6px 0 4px; }
-  .drafts li { grid-template-columns: minmax(0, 1fr); }
-  .drafts a { grid-column: 1; }
   .foot { padding-bottom: 52px; }
 }

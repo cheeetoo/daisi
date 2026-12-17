@@ -20,13 +20,11 @@ npm run build     # static site in dist/
 | Where dartmouthaisafety.org/qr goes (QR image in `poster/site-qr.*`) | `qrUrl` in `src/data/site.ts` |
 | Weekly topics, readings and packet links | `src/data/curriculum.ts` |
 | Home page | `src/components/Home.astro` and `Curriculum.astro`, styled by `src/styles/syllabus.css` |
-| Which header picture the home page uses (1834 lithograph, fog, or none) | `src/pages/index.astro` |
-| Header pictures (2400 by 1000, faded into white at the bottom). The lithograph is public domain; the fog photo needs its credit, which the footer adds | `public/header-1834.jpg`, `public/header-fog.jpg` |
-| Alternatives to compare, listed at /drafts (not linked, not indexed) | `src/pages/drafts/` |
+| Header picture: an 1834 lithograph of the campus, public domain (2400 by 1000, faded into white at the bottom) | `public/header-1834.jpg` |
 | GroupMe QR code on the home page (encodes dartmouthaisafety.org/qr) | `public/groupme-qr.svg` |
 | Sign-up form questions and settings | `poster/signup-form.md` |
 | GroupMe messages, text for others to forward, email to professors | `poster/messages.md` |
-| Poster (letter): edit `poster.html`, print to PDF from Chrome; `#plain` for no photo. `poster.png` is for attaching to messages | `poster/poster.pdf`, `poster/poster-plain.pdf`, `poster/poster.png` |
+| Poster (letter): edit `poster.html`, print to PDF from Chrome; `#plain` for no photo. `poster.png` is for attaching to messages. The photo needs the credit line it carries | `poster/poster.pdf`, `poster/poster-plain.pdf`, `poster/poster.png` |
 | `<head>`, link preview, copy-to-clipboard email links | `src/layouts/Base.astro` |
 | Link preview image (1200 by 630, with the fog photo's credit in the corner) | `public/og.png` |
 | Redirects: /signup, /qr and old URLs | `astro.config.mjs` |
