@@ -1,7 +1,8 @@
 # DAISI website
 
-The site for the Dartmouth AI Safety Initiative for Students, at https://dartmouthaisafety.org.
-Built with [Astro](https://astro.build). One page, plus a thanks page after the form. Design exploration lives in `design/`; poster assets in `poster/`.
+The site for the Dartmouth AI Safety Initiative, at https://dartmouthaisafety.org.
+Built with [Astro](https://astro.build). One page: who we are, this term's reading group and its
+curriculum. Design exploration lives in `design/`; poster assets in `poster/`.
 
 ## Run it
 
@@ -15,25 +16,29 @@ npm run build     # static site in dist/
 
 | What | Where |
 | --- | --- |
-| Email, GroupMe, booking link, dates, notice bar, nav | `src/data/site.ts` |
+| Sign-up form link, deadline, start date, email, GroupMe, booking link | `src/data/site.ts` |
 | Where dartmouthaisafety.org/qr goes (QR image in `poster/site-qr.*`) | `qrUrl` in `src/data/site.ts` |
-| Weekly topics (collapsed on the home page) | `group.curriculum` in `src/data/site.ts` |
-| The "Useful reading" list | `src/data/resources.ts` |
-| Home page copy | `src/pages/index.astro` |
-| The sign-up form | `src/components/SignupForm.astro` |
-| Colours, type, layout | `src/styles/global.css` |
-| Header, footer, `<head>`, copy-to-clipboard email links | `src/layouts/Base.astro` |
+| Weekly topics, readings and packet links | `src/data/curriculum.ts` |
+| Home page | `src/components/Home.astro` and `Curriculum.astro`, styled by `src/styles/syllabus.css` |
+| Which header picture the home page uses (1834 lithograph, fog, or none) | `src/pages/index.astro` |
+| Header pictures (2400 by 1000, faded into white at the bottom). The lithograph is public domain; the fog photo needs its credit, which the footer adds | `public/header-1834.jpg`, `public/header-fog.jpg` |
+| Alternatives to compare, listed at /drafts (not linked, not indexed) | `src/pages/drafts/` |
+| GroupMe QR code on the home page (encodes dartmouthaisafety.org/qr) | `public/groupme-qr.svg` |
+| Sign-up form questions and settings | `poster/signup-form.md` |
+| GroupMe messages, text for others to forward, email to professors | `poster/messages.md` |
+| Poster (letter): edit `poster.html`, print to PDF from Chrome; `#plain` for no photo. `poster.png` is for attaching to messages | `poster/poster.pdf`, `poster/poster-plain.pdf`, `poster/poster.png` |
+| `<head>`, link preview, copy-to-clipboard email links | `src/layouts/Base.astro` |
+| Link preview image (1200 by 630, with the fog photo's credit in the corner) | `public/og.png` |
+| Redirects: /signup, /qr and old URLs | `astro.config.mjs` |
 
-## The sign-up form
+## Each term
 
-The form on the home page posts straight into the Google Form (`site.form` in `src/data/site.ts`),
-so responses land in the Google Form's spreadsheet. Turn on email notifications there:
-Responses tab → ⋮ → "Get email notifications for new responses".
-
-If you change the Google Form's questions, the question ids change and the site form breaks.
-To get the new ids, open the form's public link, view source, and search for `FB_PUBLIC_LOAD_DATA_`;
-each question's numeric id goes in `site.form.fields` as `entry.<id>`. Checkbox options in
-`site.form.timeOptions` must match the Google Form's options exactly.
+1. Make the term's Google Form and paste its link into `signupUrl` in `src/data/site.ts`.
+   dartmouthaisafety.org/signup redirects to it, so it's the link to put on posters and in emails.
+   The build warns while the link is still the placeholder.
+2. Update `group` in the same file: term, sign-up deadline, start, session length.
+3. If the readings change, edit `src/data/curriculum.ts`. Packets must be shared as "Anyone
+   with the link can view".
 
 ## Deploy (Cloudflare Pages)
 

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  The winter reading group poster, US letter. Open in Chrome and print to PDF
+  (margins: none, background graphics: on), or see poster.pdf.
+  poster.html#plain is the version without the photo, for black-and-white printers.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAISI reading group poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'EB Garamond', Garamond, serif;
+    color: #1b1b1b;
+    font-variant-numeric: oldstyle-nums;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { width: 8.5in; height: 11in; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .photo { height: 3.45in; flex: none; background: url('baker-fog.jpg') 50% 26% / cover no-repeat; }
+  .plain .photo { display: none; }
+
+  .text { flex: 1; display: flex; flex-direction: column; padding: 0.42in 0.6in 0.45in 0.6in; }
+  .plain .text { padding-top: 0.9in; }
+
+  .org { font-size: 15pt; font-weight: 500; margin: 0; }
+  .org span { font-weight: 400; color: #6e6e6a; }
+  .plain .org { font-size: 17pt; }
+
+  h1 { font-size: 50pt; line-height: 1.02; font-weight: 500; margin: 0.16in 0 0; letter-spacing: -0.005em; text-wrap: balance; }
+  .plain h1 { font-size: 58pt; margin-top: 0.6in; }
+
+  .what { font-size: 14pt; line-height: 1.4; margin: 0.2in 0 0; max-width: 6.6in; }
+  .plain .what { font-size: 17pt; margin-top: 0.3in; }
+
+  .weeks { list-style: none; margin: 0.22in 0 0.28in; padding: 0.14in 0 0; border-top: 1px solid #dcdcd6; columns: 2; column-gap: 0.4in; font-size: 11.5pt; line-height: 1.55; }
+  .weeks li { break-inside: avoid; display: flex; gap: 0.12in; }
+  .weeks .n { color: #6e6e6a; min-width: 0.62in; flex: none; white-space: nowrap; }
+  .plain .weeks { margin-top: 0.5in; font-size: 14pt; }
+
+  .bottom { margin-top: auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0.4in; border-top: 1.5px solid #1b1b1b; padding-top: 0.22in; }
+  .cta { display: flex; gap: 0.2in; align-items: flex-start; }
+  .cta img { width: 1.15in; height: 1.15in; flex: none; }
+  .cta.primary img { width: 1.35in; height: 1.35in; }
+  .cta h2 { font-size: 17pt; line-height: 1.15; font-weight: 500; margin: 0; }
+  .cta.primary h2 { color: #00693e; }
+  .cta p { font-size: 11.5pt; line-height: 1.35; margin: 0.06in 0 0; color: #3d3d3b; }
+
+  .credit { position: absolute; right: 0.7in; bottom: 0.2in; font-size: 7pt; color: #9a9a95; margin: 0; }
+  .plain .credit { display: none; }
+
+  /* On screen, show the page on grey */
+  @media screen { body { background: #8a8a86; padding: 24px; } .sheet { background: #fff; margin: 0 auto; } }
+  @media print { body { background: none; padding: 0; } }
+</style>
+</head>
+<body>
+<script>if (location.hash === '#plain') document.body.classList.add('plain');</script>
+<div class="sheet">
+  <div class="photo"></div>
+  <div class="text">
+    <p class="org">Dartmouth AI Safety Initiative <span>(DAISI)</span></p>
+    <h1>Why could advanced AI go badly, and what can we do about it?</h1>
+    <p class="what">
+      A six-week reading group this winter. Once a week for 100 minutes over free (good) dinner. We read
+      together in the session, so there's no homework and no background needed. Open to anyone, undergrad or grad.
+    </p>
+    <ol class="weeks">
+      <li><span class="n">Week 1</span>Where AI is headed</li>
+      <li><span class="n">Week 2</span>Fundamentals of misalignment</li>
+      <li><span class="n">Week 3</span>Why would an AI want to do bad things?</li>
+      <li><span class="n">Week 4</span>Threat models</li>
+      <li><span class="n">Week 5</span>Overseeing smarter AI</li>
+      <li><span class="n">Week 6</span>Governance and strategy</li>
+    </ol>
+    <div class="bottom">
+      <div class="cta primary">
+        <img src="signup-qr.svg" alt="">
+        <div>
+          <h2>Sign up by Wednesday, January&nbsp;20</h2>
+          <p>dartmouthaisafety.org/signup</p>
+        </div>
+      </div>
+      <div class="cta">
+        <img src="../public/groupme-qr.svg" alt="">
+        <div>
+          <h2>Join the GroupMe</h2>
+          <p>Where we announce everything, including when and where we meet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="credit">Photo: Šarūnas Burdulis, CC BY-SA 2.0</p>
+</div>
+</body>
+</html>

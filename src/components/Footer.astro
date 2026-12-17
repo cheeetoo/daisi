@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+interface Props {
+  // Credit the Baker Tower photo in the header (its license requires it).
+  credit?: boolean;
+}
+const { credit = false } = Astro.props;
+---
+
+<footer class="foot">
+  <p>
+    Questions? Email {site.organizer} at <a href={`mailto:${site.email}`} data-copy-email>{site.email}</a>,
+    or <a href={site.bookingUrl}>book a time to chat</a>.
+  </p>
+  {credit && (
+    <p class="credit">
+      Header adapted from a photo of Baker Tower by <a href="https://commons.wikimedia.org/wiki/File:Baker_Tower_in_Morning_Fog_(4538828963).jpg">Šarūnas Burdulis</a>,{' '}
+      <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+    </p>
+  )}
+</footer>

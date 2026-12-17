@@ -1,0 +1,50 @@
+---
+// The home page. The cover prop switches the header picture, so the drafts in
+// src/pages/drafts/ can show alternatives. src/pages/index.astro picks the live one.
+import { site } from '../data/site';
+import Curriculum from './Curriculum.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  // The picture the header sits on: an 1834 lithograph of the campus, Baker Tower in fog, or none.
+  cover?: '1834' | 'fog' | 'none';
+}
+
+const { cover = '1834' } = Astro.props;
+const { group } = site;
+---
+
+<header class:list={['cover', `cover-${cover}`]}>
+  <div class="cover-inner">
+    <h1 class="name">{site.fullName}</h1>
+    <p class="tagline">{site.tagline}</p>
+  </div>
+</header>
+
+<div class="page">
+  <section class="join" id="reading-group">
+    <h2>{group.term} reading group</h2>
+    <p class="blurb">
+      Six weeks on why advanced AI could go badly and what we can do about it. We read together
+      over free (good) dinner, so there's no homework. Open to anyone, undergrad or grad.
+    </p>
+    <p class="aside">Once a week for {group.length}, starting {group.starts}. Time and place will be announced in the GroupMe.</p>
+    <div class="actions" id="sign-up">
+      <a class="button" href={site.signupUrl}>Sign up by {group.signupsClose}</a>
+    </div>
+    <div class="groupme">
+      <a class="qr" href={site.groupMeUrl} aria-hidden="true" tabindex="-1">
+        <img src="/groupme-qr.svg" width="96" height="96" alt="" />
+      </a>
+      <div>
+        <h3>Join the GroupMe</h3>
+        <p>It's where we announce everything. <span class="desktop">Scan the code with your phone, or <a href={site.groupMeUrl}>open the link</a>.</span></p>
+        <a class="button secondary mobile" href={site.groupMeUrl}>Open in GroupMe</a>
+      </div>
+    </div>
+  </section>
+
+  <Curriculum />
+
+  <Footer credit={cover === 'fog'} />
+</div>

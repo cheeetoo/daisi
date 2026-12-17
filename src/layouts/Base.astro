@@ -1,15 +1,19 @@
 ---
-import '../styles/global.css';
+// The <head> and the copy-to-clipboard email links. Pages bring their own stylesheet and
+// layout; `fonts` is a Google Fonts stylesheet URL.
+import '../styles/base.css';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  active?: string; // href of the current nav item, e.g. '/resources/'
+  fonts?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.description, active } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.fullName}`;
+const { title, description = site.description, fonts, noindex } = Astro.props;
+const pageTitle = title ? `${title} - ${site.name}` : `${site.name} - ${site.fullName}`;
+const ogImage = new URL('/og.png', site.url).href;
 ---
 
 <!doctype html>
@@ -19,55 +23,27 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.f
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={site.url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
-    />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- No favicon on purpose. This stops browsers asking for /favicon.ico. -->
+    <link rel="icon" href="data:," />
+    {fonts && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={fonts} />
+      </>
+    )}
   </head>
   <body>
-    {site.notice.show && (
-      <a class="notice" href={site.notice.href}>{site.notice.text}&nbsp;→</a>
-    )}
-
-    <header class="col">
-      <nav class="nav" aria-label="Main">
-        <a class="wordmark" href="/">{site.name}</a>
-        <ul>
-          {site.nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class:list={[item.tone]}
-                aria-current={active === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
-
-    <main class="col">
-      <slot />
-    </main>
-
-    <footer class="col">
-      <div class="footer">
-        <div class="links">
-          <a href={site.groupMeUrl}>GroupMe</a>
-          <a href={site.bookingUrl}>Chat with us</a>
-          <a href={`mailto:${site.email}`} data-copy-email>{site.email}</a>
-        </div>
-      </div>
-    </footer>
+    <slot />
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>

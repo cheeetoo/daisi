@@ -1,0 +1,153 @@
+/* The home page: a printed syllabus. EB Garamond, the reading packets' typeface. */
+:root {
+  --ink: #1b1b1b;
+  --ink-2: #3d3d3b;
+  --muted: #6e6e6a;
+  --green: #00693e; /* Dartmouth green */
+  --green-dark: #004e2e;
+  --green-tint: #eef4f0;
+  --rule: #1b1b1b;
+  --rule-light: #dcdcd6;
+  --gutter: 120px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.5;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(0, 105, 62, 0.4); }
+a:hover { color: var(--green-dark); text-decoration-color: currentColor; }
+h1, h2, h3, p, ol, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 500; }
+p, h1, h3 { text-wrap: pretty; }
+
+.page { max-width: 900px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+
+/* The header: the title on a picture that fades into the page. The pictures are 2400 by 1000,
+   subject on the right, white at the bottom. The lithograph is sized to the header's height, not
+   the window's width, so its fade always ends at the header's bottom edge; the mask makes sure. */
+.cover { position: relative; isolation: isolate; }
+.cover::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: no-repeat 100% 0 / auto 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+.cover-1834::before { background-image: url('/header-1834.jpg'); }
+.cover-fog::before { background-image: url('/header-fog.jpg'); background-size: cover; background-position: 72% 0; }
+.cover-none::before { display: none; }
+.cover-inner { max-width: 900px; min-height: 560px; margin: 0 auto; padding: 116px 40px 72px calc(40px + var(--gutter)); box-sizing: border-box; }
+.cover-none .cover-inner { min-height: 0; padding-bottom: 84px; }
+.cover .name { font-size: 60px; line-height: 1.04; letter-spacing: -0.008em; max-width: 7.6em; }
+.cover .tagline { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin-top: 22px; max-width: 19em; }
+.cover-none .name { font-size: 50px; max-width: none; }
+.cover-none .tagline { max-width: 25em; }
+/* Under a picture, the first section needs no rule: the picture's fade is the break */
+.cover:not(.cover-none) + .page .join > h2 { border-top: 0; padding-top: 0; }
+
+/* A plain masthead, for the drafts list and the 404 page */
+.masthead { padding: 112px 0 84px var(--gutter); }
+.masthead h1 { font-size: 50px; line-height: 1.08; letter-spacing: -0.005em; }
+.masthead .tagline { font-size: 22px; color: var(--ink-2); margin-top: 16px; max-width: 25em; }
+
+/* Section headings sit on a rule that runs the full width, gutter included */
+section > h2 { font-size: 30px; line-height: 1.2; border-top: 1px solid var(--rule); padding: 18px 0 0 var(--gutter); }
+
+/* Buttons */
+.button { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-size: 19px; font-weight: 500; line-height: 1.3; padding: 10px 24px 11px; border: 1px solid var(--green); border-radius: 2px; }
+.button:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.button.secondary { background: #fff; color: var(--green); }
+.button.secondary:hover { background: var(--green-tint); color: var(--green-dark); }
+
+/* This term's reading group, and the GroupMe */
+.join { padding-bottom: 96px; }
+.join > p, .join > .actions, .join > .groupme { margin-left: var(--gutter); }
+.blurb { margin-top: 14px; max-width: 30em; }
+.aside { font-size: 17px; color: var(--muted); margin-top: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+.groupme { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 20px 24px; border: 1px solid var(--rule-light); max-width: 30em; }
+.groupme .qr { flex: none; line-height: 0; }
+.groupme .qr img { width: 96px; height: 96px; }
+.groupme h3 { font-size: 22px; line-height: 1.2; }
+.groupme p { font-size: 17px; color: var(--ink-2); margin-top: 4px; }
+.groupme .mobile { display: none; }
+
+/* Curriculum: one line per week with its packet; the readings open on a click */
+.curriculum { padding-bottom: 56px; }
+.weeks { list-style: none; margin-top: 28px; }
+.week { display: grid; grid-template-columns: minmax(0, 1fr) 140px; column-gap: 20px; align-items: start; padding: 14px 0; border-top: 1px solid var(--rule-light); }
+.week summary { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr) auto; align-items: baseline; cursor: pointer; list-style: none; padding: 4px 0; }
+.week summary::-webkit-details-marker { display: none; }
+.week .label { font-size: 17px; color: var(--ink-2); }
+.week .title { font-size: 22px; line-height: 1.3; }
+.week summary:hover .title { color: var(--green); }
+.opt { color: var(--muted); font-style: italic; }
+.week .toggle { font-size: 15px; color: var(--muted); padding-left: 16px; white-space: nowrap; }
+.week .toggle::after { content: ' +'; }
+.week details[open] .toggle::after { content: ' \2212'; }
+.week summary:hover .toggle { color: var(--green); }
+.week .inner { padding: 8px 0 10px var(--gutter); }
+.readings { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.35; }
+.readings a { color: var(--ink); text-decoration-color: #c9c9c1; }
+.readings a:hover { color: var(--green); text-decoration-color: currentColor; }
+.readings .by { display: block; font-size: 15px; color: var(--muted); }
+.readings .kind { font-style: italic; }
+.none { font-size: 16.5px; color: var(--muted); font-style: italic; padding-bottom: 6px; }
+
+.packet-button { justify-self: end; display: inline-flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 16px; line-height: 1.2; text-decoration: none; color: var(--green); border: 1px solid rgba(0, 105, 62, 0.45); border-radius: 2px; padding: 6px 12px 7px 10px; white-space: nowrap; }
+.packet-button:hover { background: var(--green-tint); border-color: var(--green); }
+.packet-button svg { flex: none; position: relative; top: 1px; }
+
+/* Footer */
+.foot { border-top: 1px solid var(--rule); padding: 20px 0 72px var(--gutter); font-size: 17px; color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; }
+.foot p { max-width: 34em; }
+.foot .sep { display: inline-block; width: 22px; }
+.foot .credit { font-size: 14px; color: var(--muted); margin-top: 18px; }
+.foot .credit a { color: inherit; text-decoration-color: rgba(0, 0, 0, 0.25); }
+
+/* The drafts list */
+.drafts { list-style: none; }
+.drafts li { display: grid; grid-template-columns: var(--gutter) 15em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--rule-light); }
+.drafts a { grid-column: 2; font-size: 22px; }
+.drafts p { font-size: 17px; color: var(--ink-2); padding-top: 3px; }
+
+/* Narrower screens: keep the tower clear of the title */
+@media (max-width: 1100px) {
+  .cover-fog::before { background-position: 86% 0; }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 0px; }
+  body { font-size: 19px; }
+  .page { padding: 0 22px; }
+  .cover::before { background-size: auto 400px; background-position: 92% 0; -webkit-mask-image: none; mask-image: none; }
+  .cover-fog::before { background-size: auto 400px; background-position: 76% 0; }
+  .cover-inner { min-height: 0; padding: 228px 22px 52px; }
+  .cover-none .cover-inner { padding: 56px 22px 48px; }
+  .cover .name, .cover-none .name { font-size: 40px; }
+  .cover .tagline { font-size: 19px; margin-top: 14px; }
+  .masthead { padding: 56px 0 48px; }
+  .masthead h1 { font-size: 38px; }
+  section > h2 { font-size: 27px; }
+  .join { padding-bottom: 64px; }
+  .actions .button { flex: 1 1 100%; text-align: center; }
+  .groupme { padding: 18px; }
+  .groupme .qr, .groupme .desktop { display: none; }
+  .groupme .mobile { display: inline-block; margin-top: 12px; }
+  .week { grid-template-columns: minmax(0, 1fr); }
+  .week summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .week .label { grid-column: 1 / -1; font-size: 15px; }
+  .week .title { font-size: 20px; }
+  .week .packet-button { justify-self: start; margin: 6px 0 4px; }
+  .drafts li { grid-template-columns: minmax(0, 1fr); }
+  .drafts a { grid-column: 1; }
+  .foot { padding-bottom: 52px; }
+}

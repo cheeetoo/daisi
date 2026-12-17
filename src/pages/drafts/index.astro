@@ -1,0 +1,26 @@
+---
+// The list of drafts, to compare versions of the home page. Not linked from the site.
+import Base from '../../layouts/Base.astro';
+import '../../styles/syllabus.css';
+const fonts = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap';
+const versions = [
+  ['/', 'Live now', 'The 1834 lithograph of Dartmouth Hall, Wentworth and Thornton, faded into the page.'],
+  ['/drafts/fog', 'Baker Tower in fog', 'The same, on the fog photo. Needs the small credit line at the bottom.'],
+  ['/drafts/plain', 'No picture', 'The plain header from before.'],
+  ['/drafts/c', 'Version C', 'The fall site\'s look, from the first round.'],
+];
+---
+
+<Base title="Drafts" fonts={fonts} noindex>
+  <div class="page">
+    <header class="masthead">
+      <h1>Drafts</h1>
+      <p class="tagline">Versions of the home page to compare. Only the first is live.</p>
+    </header>
+    <ol class="drafts">
+      {versions.map(([href, name, note]) => (
+        <li><a href={href}>{name}</a><p>{note}</p></li>
+      ))}
+    </ol>
+  </div>
+</Base>
