@@ -41,13 +41,15 @@ npm run build     # static site in dist/
 
 ## Deploy (Cloudflare Pages)
 
-The domain is on Cloudflare, so Pages is the simplest host. No GitHub needed:
+Pushing to `main` deploys the site: `.github/workflows/deploy.yml` builds it and uploads `dist/` to
+the `dartmouthaisafety` Pages project, which serves dartmouthaisafety.org. Watch a deploy under the
+repository's Actions tab. It uses two repository secrets: `CLOUDFLARE_API_TOKEN` (a Cloudflare API
+token with Account › Cloudflare Pages › Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+
+To deploy by hand instead, without pushing:
 
 ```sh
 npm run build
 npx wrangler login
 npx wrangler pages deploy dist --project-name dartmouthaisafety
 ```
-
-Then in the Cloudflare dashboard: Workers & Pages → dartmouthaisafety → Custom domains → add
-`dartmouthaisafety.org` (and `www`). Repeat the build and deploy commands to publish changes.
