@@ -19,6 +19,8 @@ export type Week = {
   title: string;
   packet?: string;
   readings: Reading[];
+  // Shown in place of the readings for a week that has none.
+  about?: string;
   optional?: boolean;
 };
 
@@ -215,5 +217,6 @@ export const curriculum: Week[] = [
     title: 'Careers in AI safety',
     optional: true,
     readings: [],
+    about: 'Routes into AI safety work, technical and non-technical.',
   },
 ];

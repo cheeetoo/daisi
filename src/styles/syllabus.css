@@ -79,7 +79,7 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
 /* Readings: one line per week with its packet; the readings open on a click */
 .curriculum { padding-bottom: 56px; }
 .weeks { list-style: none; margin-top: 28px; }
-.week { display: grid; grid-template-columns: minmax(0, 1fr) 140px; column-gap: 20px; align-items: start; padding: 14px 0; border-top: 1px solid var(--rule-light); }
+.week { display: grid; grid-template-columns: minmax(0, 1fr) 124px; column-gap: 20px; align-items: start; padding: 14px 0; border-top: 1px solid var(--rule-light); }
 .week summary { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr) auto; align-items: baseline; cursor: pointer; list-style: none; padding: 4px 0; }
 .week summary::-webkit-details-marker { display: none; }
 .week .label { font-size: 17px; color: var(--ink-2); }
@@ -96,7 +96,7 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
 .readings a:hover { color: var(--green); text-decoration-color: currentColor; }
 .readings .by { display: block; font-size: 15px; color: var(--muted); }
 .readings .kind { font-style: italic; }
-.none { font-size: 16.5px; color: var(--muted); font-style: italic; padding-bottom: 6px; }
+.about { font-size: 16.5px; color: var(--muted); font-style: italic; padding-bottom: 6px; }
 
 .packet-button { justify-self: end; display: inline-flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 16px; line-height: 1.2; text-decoration: none; color: var(--green); border: 1px solid rgba(0, 105, 62, 0.45); border-radius: 2px; padding: 6px 12px 7px 10px; white-space: nowrap; }
 .packet-button:hover { background: var(--green-tint); border-color: var(--green); }
@@ -120,12 +120,17 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
   .join { padding-bottom: 64px; }
   .actions .button { flex: 1 1 100%; text-align: center; }
   .groupme { padding: 18px; }
-  .groupme .qr, .groupme .desktop { display: none; }
-  .groupme .mobile { display: inline-block; margin-top: 12px; }
   .week { grid-template-columns: minmax(0, 1fr); }
   .week summary { grid-template-columns: minmax(0, 1fr) auto; }
   .week .label { grid-column: 1 / -1; font-size: 15px; }
   .week .title { font-size: 20px; }
   .week .packet-button { justify-self: start; margin: 6px 0 4px; }
   .foot { padding-bottom: 52px; }
+}
+
+/* On a phone, a button instead of the QR code it can't scan. A narrow laptop window keeps the
+   code: (hover: none) means the main input is a touchscreen, which a touchscreen laptop's isn't */
+@media (max-width: 760px) and (hover: none) {
+  .groupme .qr, .groupme .desktop { display: none; }
+  .groupme .mobile { display: inline-block; margin-top: 12px; }
 }
