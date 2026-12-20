@@ -32,8 +32,9 @@ const ogImage = new URL('/og.png', site.url).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- No favicon on purpose. This stops browsers asking for /favicon.ico. -->
-    <link rel="icon" href="data:," />
+    <!-- The daisy: public/favicon.svg, and a PNG copy for iPhone home screens. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {fonts && (
       <>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
