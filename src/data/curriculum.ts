@@ -54,6 +54,35 @@ export const curriculum: Week[] = [
   },
   {
     week: 2,
+    title: 'Why would an AI want to do bad things?',
+    packet: doc('1pBqJPtbPtNWz3LLLO5UNxbsJEUCI8IkZnmyva-IaTao'),
+    readings: [
+      {
+        title: 'Intelligence and Stupidity: The Orthogonality Thesis',
+        author: 'Robert Miles',
+        url: 'https://www.youtube.com/watch?v=hEUO6pjwFOo',
+        video: true,
+      },
+      {
+        title: 'Why Would AI Want to do Bad Things? Instrumental Convergence',
+        author: 'Robert Miles',
+        url: 'https://www.youtube.com/watch?v=ZeecOKBus3Q',
+        video: true,
+      },
+      {
+        title: 'Agentic misalignment: How LLMs could be insider threats',
+        author: 'Anthropic',
+        url: 'https://www.anthropic.com/research/agentic-misalignment',
+      },
+      {
+        title: 'The OpenAI/Hugging Face attack, clearly explained',
+        author: 'Dwarkesh Patel',
+        url: 'https://www.dwarkesh.com/p/openai-huggingface',
+      },
+    ],
+  },
+  {
+    week: 3,
     title: 'Fundamentals of misalignment',
     packet: doc('1QpxgFsXri83KOoJjc8CYuqe3EKMiEUGeoiYlVP1Y6Ag'),
     readings: [
@@ -88,37 +117,8 @@ export const curriculum: Week[] = [
     ],
   },
   {
-    week: 3,
-    title: 'Why would an AI want to do bad things?',
-    packet: doc('1pBqJPtbPtNWz3LLLO5UNxbsJEUCI8IkZnmyva-IaTao'),
-    readings: [
-      {
-        title: 'Intelligence and Stupidity: The Orthogonality Thesis',
-        author: 'Robert Miles',
-        url: 'https://www.youtube.com/watch?v=hEUO6pjwFOo',
-        video: true,
-      },
-      {
-        title: 'Why Would AI Want to do Bad Things? Instrumental Convergence',
-        author: 'Robert Miles',
-        url: 'https://www.youtube.com/watch?v=ZeecOKBus3Q',
-        video: true,
-      },
-      {
-        title: 'Agentic misalignment: How LLMs could be insider threats',
-        author: 'Anthropic',
-        url: 'https://www.anthropic.com/research/agentic-misalignment',
-      },
-      {
-        title: 'The OpenAI/Hugging Face attack, clearly explained',
-        author: 'Dwarkesh Patel',
-        url: 'https://www.dwarkesh.com/p/openai-huggingface',
-      },
-    ],
-  },
-  {
     week: 4,
-    title: 'Threat models',
+    title: 'How could it go wrong?',
     packet: doc('1C9pogcCRO0bOV5pogdXBd3XHF7r6uzUrLmGi_jCcu7o'),
     readings: [
       {
@@ -187,7 +187,7 @@ export const curriculum: Week[] = [
   },
   {
     week: 6,
-    title: 'Governance and strategy',
+    title: 'How could it go well?',
     packet: doc('1U5CzQ5suwn4MblN9IpXzVTp4Bt27tlnnlALcYqVVsaM'),
     readings: [
       {
