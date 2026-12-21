@@ -25,7 +25,7 @@ npm run build     # static site in dist/
 | Sign-up QR code on the poster (encodes dartmouthaisafety.org/signup) | `poster/signup-qr.svg` |
 | Sign-up form questions and settings | `poster/signup-form.md` |
 | GroupMe messages, text for others to forward, email to professors | `poster/messages.md` |
-| Poster (letter): edit `poster.html`, print to PDF from Chrome; `#plain` for no photo. `poster.png` is for attaching to messages. The photo needs the credit line it carries | `poster/poster.pdf`, `poster/poster-plain.pdf`, `poster/poster.png` |
+| Poster (letter): edit `poster.html`, print to PDF from Chrome; `#plain` for no photo. `poster.png` is for attaching to messages. The photo needs the credit line it carries | `poster/poster.pdf`, `poster/poster.png` |
 | `<head>`, link preview, copy-to-clipboard email links | `src/layouts/Base.astro` |
 | Link preview image (1200 by 630, the header picture; made from `design/og.html`) | `public/og.png` |
 | Redirects: /signup and /qr | `astro.config.mjs` |
