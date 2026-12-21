@@ -25,11 +25,10 @@ export const site = {
 
   // This term's reading group. The weekly readings are in src/data/curriculum.ts.
   group: {
-    term: 'Winter 2027',
     // Wednesday of week 3. Winter classes start Tuesday, January 5.
     signupsClose: 'Wednesday, January\u00a020',
     // Week 4 (the week of January 25), the Monday after sign-ups close. Reads "starting ...".
-    starts: 'in week\u00a04',
+    starts: 'the week of January\u00a025 (week\u00a04)',
     // How long each session is.
     length: '100 minutes',
   },

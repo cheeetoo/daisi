@@ -66,7 +66,6 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
 .join { padding-bottom: 96px; }
 .join > p, .join > .actions, .join > .groupme { margin-left: var(--gutter); }
 .blurb { margin-top: 14px; max-width: 30em; }
-.aside { color: var(--ink-2); margin-top: 12px; max-width: 30em; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 .groupme { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 20px 24px; border: 1px solid var(--rule-light); max-width: 30em; }
