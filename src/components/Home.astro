@@ -25,6 +25,7 @@ const { group } = site;
     </p>
     <div class="actions" id="sign-up">
       <a class="button" href={site.signupUrl}>Sign up by {group.signupsClose}</a>
+      <a class="button secondary groupme-button" href={site.groupMeUrl}>Join the GroupMe</a>
     </div>
     <div class="groupme">
       <a class="qr" href={site.groupMeUrl} aria-hidden="true" tabindex="-1">
@@ -32,8 +33,7 @@ const { group } = site;
       </a>
       <div>
         <h3>Join the GroupMe</h3>
-        <p class="desktop">Scan the code with your phone, or <a href={site.groupMeUrl}>open the link</a>.</p>
-        <a class="button secondary mobile" href={site.groupMeUrl}>Open in GroupMe</a>
+        <p>Scan the code with your phone, or <a href={site.groupMeUrl}>open the link</a>.</p>
       </div>
     </div>
   </section>

@@ -73,7 +73,7 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
 .groupme .qr img { width: 96px; height: 96px; }
 .groupme h3 { font-size: 22px; line-height: 1.2; }
 .groupme p { font-size: 17px; color: var(--ink-2); margin-top: 4px; }
-.groupme .mobile { display: none; }
+.actions .groupme-button { display: none; }
 
 /* Readings: one line per week with its packet; the readings open on a click */
 .curriculum { padding-bottom: 56px; }
@@ -127,9 +127,10 @@ section > h2 .h-note { margin-left: auto; padding-left: 16px; font-size: 15px; c
   .foot { padding-bottom: 52px; }
 }
 
-/* On a phone, a button instead of the QR code it can't scan. A narrow laptop window keeps the
-   code: (hover: none) means the main input is a touchscreen, which a touchscreen laptop's isn't */
+/* On a phone, a "Join the GroupMe" button under the sign-up button instead of the QR code box,
+   since a phone can't scan its own screen. A narrow laptop window keeps the box: (hover: none)
+   means the main input is a touchscreen, which a touchscreen laptop's isn't */
 @media (max-width: 760px) and (hover: none) {
-  .groupme .qr, .groupme .desktop { display: none; }
-  .groupme .mobile { display: inline-block; margin-top: 12px; }
+  .groupme { display: none; }
+  .actions .groupme-button { display: inline-block; }
 }
